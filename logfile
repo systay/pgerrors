@@ -20,3 +20,45 @@
 2025-08-08 13:22:43.647 CEST [19190] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5433"
 2025-08-08 13:22:43.649 CEST [19193] LOG:  database system was shut down at 2025-08-08 13:22:11 CEST
 2025-08-08 13:22:43.651 CEST [19190] LOG:  database system is ready to accept connections
+2025-08-08 13:27:43.648 CEST [19191] LOG:  checkpoint starting: time
+2025-08-08 13:27:48.212 CEST [19191] LOG:  checkpoint complete: wrote 48 buffers (0.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=4.560 s, sync=0.002 s, total=4.564 s; sync files=11, longest=0.001 s, average=0.001 s; distance=290 kB, estimate=290 kB; lsn=0/155CF80, redo lsn=0/155CF28
+2025-08-08 13:30:35.743 CEST [21868] ERROR:  syntax error at or near "SELCT" at character 1
+2025-08-08 13:30:35.743 CEST [21868] STATEMENT:  SELCT * FROM nonexistent_table
+2025-08-08 13:30:35.847 CEST [21868] ERROR:  relation "nonexistent_table" does not exist at character 15
+2025-08-08 13:30:35.847 CEST [21868] STATEMENT:  SELECT * FROM nonexistent_table
+2025-08-08 13:30:35.960 CEST [21868] ERROR:  column "nonexistent_column" does not exist at character 8
+2025-08-08 13:30:35.960 CEST [21868] STATEMENT:  SELECT nonexistent_column FROM test_table
+2025-08-08 13:30:36.061 CEST [21868] ERROR:  relation "test_table" already exists
+2025-08-08 13:30:36.061 CEST [21868] STATEMENT:  CREATE TEMP TABLE test_table (id INTEGER)
+2025-08-08 13:30:36.063 CEST [21868] ERROR:  cannot cast type integer to date at character 10
+2025-08-08 13:30:36.063 CEST [21868] STATEMENT:  SELECT id::DATE FROM test_table
+2025-08-08 13:30:36.166 CEST [21868] ERROR:  division by zero
+2025-08-08 13:30:36.166 CEST [21868] STATEMENT:  SELECT 1/0
+2025-08-08 13:30:36.274 CEST [21868] ERROR:  duplicate key value violates unique constraint "test_pk_pkey"
+2025-08-08 13:30:36.274 CEST [21868] DETAIL:  Key (id)=(1) already exists.
+2025-08-08 13:30:36.274 CEST [21868] STATEMENT:  INSERT INTO test_pk (id) VALUES (1)
+2025-08-08 13:30:36.387 CEST [21868] ERROR:  insert or update on table "child_table" violates foreign key constraint "child_table_parent_id_fkey"
+2025-08-08 13:30:36.387 CEST [21868] DETAIL:  Key (parent_id)=(999) is not present in table "parent_table".
+2025-08-08 13:30:36.387 CEST [21868] STATEMENT:  INSERT INTO child_table (id, parent_id) VALUES (1, 999)
+2025-08-08 13:30:36.492 CEST [21868] ERROR:  new row for relation "test_check" violates check constraint "test_check_id_check"
+2025-08-08 13:30:36.492 CEST [21868] DETAIL:  Failing row contains (-1).
+2025-08-08 13:30:36.492 CEST [21868] STATEMENT:  INSERT INTO test_check (id) VALUES (-1)
+2025-08-08 13:30:36.596 CEST [21868] ERROR:  null value in column "id" of relation "test_notnull" violates not-null constraint
+2025-08-08 13:30:36.596 CEST [21868] DETAIL:  Failing row contains (null).
+2025-08-08 13:30:36.596 CEST [21868] STATEMENT:  INSERT INTO test_notnull (id) VALUES (NULL)
+2025-08-08 13:30:36.699 CEST [21868] ERROR:  invalid regular expression: brackets [] not balanced
+2025-08-08 13:30:36.699 CEST [21868] STATEMENT:  SELECT 'test' ~ '[invalid'
+2025-08-08 13:30:36.802 CEST [21868] ERROR:  numeric field overflow
+2025-08-08 13:30:36.802 CEST [21868] DETAIL:  A field with precision 5, scale 2 must round to an absolute value less than 10^3.
+2025-08-08 13:30:36.802 CEST [21868] STATEMENT:  SELECT 99999999999999999999999999999999999999999999999999999999999999999999999999::NUMERIC(5,2)
+2025-08-08 13:30:37.314 CEST [21868] ERROR:  canceling statement due to statement timeout
+2025-08-08 13:30:37.314 CEST [21868] STATEMENT:  SELECT pg_sleep(1)
+2025-08-08 13:30:37.416 CEST [21868] ERROR:  function nonexistent_function() does not exist at character 8
+2025-08-08 13:30:37.416 CEST [21868] HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+2025-08-08 13:30:37.416 CEST [21868] STATEMENT:  SELECT nonexistent_function()
+2025-08-08 13:30:37.518 CEST [21868] ERROR:  syntax error at or near "[" at character 20
+2025-08-08 13:30:37.518 CEST [21868] STATEMENT:  SELECT ARRAY[1,2,3][10]
+2025-08-08 13:30:37.620 CEST [21868] ERROR:  invalid byte sequence for encoding "UTF8": 0x80
+2025-08-08 13:30:37.620 CEST [21868] STATEMENT:  SELECT E'\x80'::TEXT
+2025-08-08 13:30:37.926 CEST [21868] ERROR:  canceling statement due to user request
+2025-08-08 13:30:37.926 CEST [21868] STATEMENT:  SELECT pg_cancel_backend(pg_backend_pid())
