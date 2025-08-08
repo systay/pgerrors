@@ -1,72 +1,69 @@
 # PostgreSQL Error Analysis Tool
 
-A comprehensive tool for analyzing PostgreSQL error message structures and protocol-level error handling. This project systematically tests various error conditions to understand how PostgreSQL communicates errors both at the application layer (using pgx) and at the wire protocol level.
+A deep-dive tool for analyzing PostgreSQL error structures and protocol-level error handling. It systematically triggers and captures diverse error conditions to reveal how PostgreSQL communicates errors at both the application layer (via pgx) and the wire protocol level.
 
-## What This Project Does
+## What It Does
 
-This tool generates and captures PostgreSQL errors across multiple categories to analyze:
+This tool generates a wide range of PostgreSQL errors and records their details to examine:
 
-- **Error field structures** - Which fields are present in different error types
-- **Protocol-level details** - How errors are transmitted over the PostgreSQL wire protocol  
-- **Field mapping** - How pgx library fields correspond to PostgreSQL protocol fields
-- **Error categorization** - Patterns in error field usage across different SQLSTATE codes
+* **Error field structures** – Which fields appear in different error scenarios
+* **Protocol-level behavior** – How errors are transmitted over the PostgreSQL wire protocol
+* **Field mapping** – How pgx maps PostgreSQL protocol fields to its own structures
+* **Error categorization** – Patterns of field usage across SQLSTATE codes
 
-## Project Structure
+## Project Layout
 
 ```
-├── main.go                     # Go testing tool that generates 20+ error scenarios
-├── go.mod                      # Go module dependencies (pgx/v5)
-├── ERROR_FIELD_ANALYSIS.md     # Comprehensive analysis of error field patterns
-├── postgres_errors.pcap        # Network packet capture of PostgreSQL protocol errors
-├── data/                       # Complete PostgreSQL database state from testing
+├── main.go                     # Go program that generates 20+ error scenarios
+├── go.mod                      # Go module definition (pgx/v5 dependency)
+├── ERROR_FIELD_ANALYSIS.md     # Detailed breakdown of error field patterns
+├── postgres_errors.pcap        # Network packet capture of PostgreSQL error traffic
+├── data/                       # PostgreSQL database state from tests
 └── logfile                     # PostgreSQL server logs
 ```
 
-## Key Findings
+## Key Insights
 
-The analysis reveals several important patterns:
+1. **Core Fields** – Severity (S), Code (C), and Message (M) appear in all errors
+2. **Context Fields** – Position (P), Detail (D), and Hint (H) are frequent in user-facing errors
+3. **Debug Fields** – File (F), Line (L), and Routine (R) reference PostgreSQL source code
+4. **Structured Fields** – Schema/Table/Column/Constraint names show up only when relevant
+5. **Protocol Consistency** – Application-layer and wire protocol contain identical field data
 
-1. **Core Fields**: Severity (S), Code (C), and Message (M) are always present
-2. **Context Fields**: Position (P), Detail (D), and Hint (H) are commonly used
-3. **Debug Fields**: File (F), Line (L), and Routine (R) point to PostgreSQL source code
-4. **Structured Fields**: Schema/Table/Column/Constraint names appear only for relevant errors
-5. **Protocol Consistency**: Application-layer and wire protocol errors contain identical information
+## Error Types Covered
 
-## Error Categories Tested
-
-- **Syntax Errors** (42601) - SQL parsing failures
-- **Object Not Found** (42P01, 42703, 42883) - Missing tables/columns/functions
-- **Constraint Violations** (23xxx) - Primary key, foreign key, check, not null
-- **Type Errors** (42846, 22xxx) - Invalid casts, numeric overflow
-- **Runtime Errors** (57014, 22012) - Timeouts, division by zero
+* **Syntax Errors** (42601) – SQL parsing issues
+* **Object Not Found** (42P01, 42703, 42883) – Missing tables, columns, or functions
+* **Constraint Violations** (23xxx) – Primary key, foreign key, check, not-null violations
+* **Type Errors** (42846, 22xxx) – Invalid casts, numeric overflows
+* **Runtime Errors** (57014, 22012) – Query cancellation, division by zero
 
 ## Running the Tool
 
-### Prerequisites
+### Requirements
 
-- Go 1.24+ 
-- PostgreSQL server (tested with 17.5)
-- Optional: tshark for protocol capture
+* Go 1.24+
+* PostgreSQL server (tested with 17.5)
+* Optional: `tshark` for protocol captures
 
 ### Setup
 
-1. Start PostgreSQL on port 5433 (or modify connection string in `main.go`)
+1. Start PostgreSQL on port 5433 (or update the connection string in `main.go`)
 2. Install dependencies:
+
    ```bash
    go mod download
    ```
+3. Run the error generation tool:
 
-3. Run the error testing tool:
    ```bash
    go run main.go
    ```
 
-### Network Capture (Optional)
-
-To capture protocol-level traffic:
+### Capturing Network Traffic (Optional)
 
 ```bash
-# Start capture
+# Start packet capture
 sudo tshark -i lo0 -f "port 5433" -w postgres_errors.pcap
 
 # In another terminal, run the tool
@@ -75,30 +72,28 @@ go run main.go
 # Stop capture with Ctrl+C
 ```
 
-## Use Cases
+## Who This Helps
 
-This research is valuable for:
-
-- **Database Proxy Development** - Understanding which error fields to preserve/filter
-- **Error Handling Libraries** - Comprehensive field mapping for robust error parsing
-- **Protocol Analysis** - Deep dive into PostgreSQL wire protocol error structures
-- **Debugging Tools** - Understanding the full range of available error context
+* **Database Proxy Developers** – Knowing which error fields to preserve or filter
+* **Error Handling Library Authors** – Mapping PostgreSQL error fields for robust parsing
+* **Protocol Analysts** – Studying wire protocol structures in detail
+* **Debugging Tool Builders** – Leveraging all available error context
 
 ## Analysis Output
 
-The `ERROR_FIELD_ANALYSIS.md` file contains:
+`ERROR_FIELD_ANALYSIS.md` includes:
 
-- Field-by-field breakdown of all PostgreSQL error fields
-- Usage patterns by error category
-- Wire protocol format documentation
-- Recommendations for proxy implementations
-- Complete test coverage documentation
+* Field-by-field documentation of PostgreSQL error structures
+* Usage frequency by error category
+* Wire protocol format breakdown
+* Recommendations for proxy and driver implementations
+* Complete test scenario coverage
 
-## Technical Details
+## Technical Summary
 
-- **Language**: Go with pgx/v5 PostgreSQL driver
-- **Protocol**: PostgreSQL wire protocol analysis
-- **Coverage**: 20+ distinct error scenarios across major SQLSTATE categories
-- **Capture**: Complete network packet capture for protocol analysis
+* **Language** – Go with pgx/v5 driver
+* **Protocol** – PostgreSQL wire protocol
+* **Test Scope** – 20+ distinct error scenarios, major SQLSTATE categories
+* **Capture Data** – Full packet capture for analysis
 
-This project provides the most comprehensive analysis of PostgreSQL error structures available, combining application-layer testing with protocol-level investigation.
+This project delivers an unmatched, side-by-side view of PostgreSQL error handling from both the application and network perspectives.
