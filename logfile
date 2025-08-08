@@ -1,0 +1,22 @@
+2025-08-08 13:22:26.838 CEST [18990] LOG:  starting PostgreSQL 17.5 (Homebrew) on aarch64-apple-darwin24.4.0, compiled by Apple clang version 17.0.0 (clang-1700.0.13.3), 64-bit
+2025-08-08 13:22:26.840 CEST [18990] LOG:  could not bind IPv6 address "::1": Address already in use
+2025-08-08 13:22:26.840 CEST [18990] HINT:  Is another postmaster already running on port 5432? If not, wait a few seconds and retry.
+2025-08-08 13:22:26.840 CEST [18990] LOG:  could not bind IPv4 address "127.0.0.1": Address already in use
+2025-08-08 13:22:26.840 CEST [18990] HINT:  Is another postmaster already running on port 5432? If not, wait a few seconds and retry.
+2025-08-08 13:22:26.840 CEST [18990] WARNING:  could not create listen socket for "localhost"
+2025-08-08 13:22:26.840 CEST [18990] FATAL:  could not create any TCP/IP sockets
+2025-08-08 13:22:26.841 CEST [18990] LOG:  database system is shut down
+2025-08-08 13:22:37.282 CEST [19107] LOG:  starting PostgreSQL 17.5 (Homebrew) on aarch64-apple-darwin24.4.0, compiled by Apple clang version 17.0.0 (clang-1700.0.13.3), 64-bit
+2025-08-08 13:22:37.286 CEST [19107] LOG:  could not bind IPv6 address "::1": Address already in use
+2025-08-08 13:22:37.286 CEST [19107] HINT:  Is another postmaster already running on port 5432? If not, wait a few seconds and retry.
+2025-08-08 13:22:37.286 CEST [19107] LOG:  could not bind IPv4 address "127.0.0.1": Address already in use
+2025-08-08 13:22:37.286 CEST [19107] HINT:  Is another postmaster already running on port 5432? If not, wait a few seconds and retry.
+2025-08-08 13:22:37.286 CEST [19107] WARNING:  could not create listen socket for "localhost"
+2025-08-08 13:22:37.286 CEST [19107] FATAL:  could not create any TCP/IP sockets
+2025-08-08 13:22:37.286 CEST [19107] LOG:  database system is shut down
+2025-08-08 13:22:43.645 CEST [19190] LOG:  starting PostgreSQL 17.5 (Homebrew) on aarch64-apple-darwin24.4.0, compiled by Apple clang version 17.0.0 (clang-1700.0.13.3), 64-bit
+2025-08-08 13:22:43.646 CEST [19190] LOG:  listening on IPv6 address "::1", port 5433
+2025-08-08 13:22:43.646 CEST [19190] LOG:  listening on IPv4 address "127.0.0.1", port 5433
+2025-08-08 13:22:43.647 CEST [19190] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5433"
+2025-08-08 13:22:43.649 CEST [19193] LOG:  database system was shut down at 2025-08-08 13:22:11 CEST
+2025-08-08 13:22:43.651 CEST [19190] LOG:  database system is ready to accept connections
